@@ -2,14 +2,51 @@
      alt="800"
      width="400">
 
-# LUX for Source SDK 2013
+# About
 
-**LUX** is a Shader Modification for the [Source Engine](https://developer.valvesoftware.com/wiki/Source).<br>
-It serves as a drag & drop `materialsystem\` Replacement on the **[Source Engine SDK (2013)](https://developer.valvesoftware.com/wiki/Source_2013)**.<br>
+For Users:<br>
+LUX Shaders serves as a Set of Shaders for the [Source Engine](https://developer.valvesoftware.com/wiki/Source), that supersedes existing Shaders in functionality.<br>
+<br>
+For Developers:<br>
+LUX Shaders serves as an improved `materialsystem\`, it is easier to work and significantly faster to compile.<br>
 <br>
 
+---
+# Target
+
+LUX aims to support the following Source Branches/Mods as best as possible
+
+- Mapbase (1)
+- The 'TF2SDK' — Current SDK2013
+- Source Filmmaker (2) — Available [via Addon](https://steamcommunity.com/sharedfiles/filedetails/?id=3749980470)
+- Team Fortress 2 Classified
+
+<br>
+(1) To compile for this, LUX must be installed into its Source Code.<br>
+(2) To compile for this, LUX must be installed into another Repository<br>
+
+#### Branches with limited Support
+
+- Alien Swarm (1)
+- SDK2013SP (2)
+- SDK2013MP (2)
+
+<br>
+(1) Not all Features and Shaders have been accounted for.<br>
+(2) This Branch has been superseded by the 'TF2SDK', but may still be used due to unsolved Issues with the 'TF2SDK'<br>
+
+#### Unsupported Branches
+##### Closed Source Branches
+This refers to Branches that LUX cannot support.<br>
+Reasons include the lack of a Base-Repository that LUX Source Code can be installed into (a), or questionable legality of any existing Repositories (b).<br>
+Examples of this include but are not limited to: Garry's Mod(a), Portal 2(b), Postal 3(b), CS:GO(b)<br>
+
+##### Superseded Source Branches
+SDK2006/SDK2007
+
+---
 ## Features
-For more specific Details, see **[LUX Github Wiki](https://github.com/LUX-Shaders-Team/LUX-Shaders/wiki)**.
+For more Details, see **[LUX Github Wiki](https://github.com/LUX-Shaders-Team/LUX-Shaders/wiki)**.
 <details>
 <summary> Total Overhaul of the materialsystem\ Folder </summary>
 Implementing LUX is intended to be as easy as possible.<br>
@@ -28,7 +65,7 @@ Due to the ShaderLib Implementation, it is now restricted to `materialsystem\`<b
 
 Large Portions of and entire Shaders have been rewritten.<br>
 To keep Visuals the same as Stock, often times they are forced to use the same mathematical Functions.<br>
-This didn't mean their Systems couldn't be entirely reevaluated.<br>
+This doesn't mean the Systems and Setups they use couldn't be entirely reevaluated.<br>
 <br>
 All of the Shaders in **LUX** combined can be compiled in ~15 Minutes, even on dated Hardware.<br>
 These are some of the CPU's LUX has been compiled with, in well under 15 Minutes:
@@ -38,10 +75,11 @@ These are some of the CPU's LUX has been compiled with, in well under 15 Minutes
 * i7-5600U
 
 Newer Hardware (R9-5950x), can go down to as low as 3-4 Minutes.<br>
+NOTE: With SFM Support came a "ASW" Variant of some Shaders, they were not counted to the total.<br> 
 <br>
-Various Shaders now also have their own .bat Scripts.<br>
+Various Shaders now have dedicated .bat Scripts.<br>
 If a specific Shader is being modified, it will be faster to compile the subset of Shaders instead.<br>
-This is an Issue alluded to in the Stock common_ps_fxc2.h
+This is an Issue alluded to in the Stock common_ps_fxc2.h<br>
 <code>
 // This file is here so you can add new utility functions without
 // changing common_fxc.h and causing a recompile of the entire universe.
@@ -49,7 +87,7 @@ This is an Issue alluded to in the Stock common_ps_fxc2.h
 <br>
 In Addition to this, Header Files are now more or less minimalistic.<br>
 This avoids the constant parsing of monolithic File Structures, often filled with unused Functions, on every Shader Combo.<br>
-There are some Exceptions to this like the LUX EnvMap Header which has a lot of Functions to handle the large Amounts of Features that EnvMaps support..<br>
+There are some Exceptions to this like the LUX EnvMap Header which has a lot of Functions to handle the large Amounts of Features that EnvMaps require for Parity.<br>
 If you write new Shaders, splitting Features by Headers and Functions is suggested.<br>
 
 </details>
@@ -60,8 +98,7 @@ If you write new Shaders, splitting Features by Headers and Functions is suggest
 **LUX** aims to be a viable Replacement for Mapbase Shaders.<br>
 Because of this, specific Features have been added to accomodate it.<br>
 Some of the Features from Mapbase require modifying Client.dll and/or Compilers.<br>  
-If you are planning on using a Feature otherwise only available with Mapbase you will have to port these yourself.
-<br>
+If you are planning on using a Feature otherwise only available with Mapbase you will have to port these yourself.<br>
 * Parallax Corrected Cubemaps require a custom VBSP.
 * Treesway requires a custom Client.dll on SDK2013SP.
 * Radial-Fog only controllable via ConVar on SDK2013SP.
@@ -80,7 +117,7 @@ Some People had Issues compiling Shaders like Core for ps20b because of new Inst
 To replace a Shader, it has to be added to the Project in VPC.<br>
 This has two major Downsides.<br>
 1. Need to regenerate the Solution File, everytime a new Shader is to be replaced.
-2. Some Shaders use other Shaders as a dependency.<br>
+2. Some Shaders have dependencies in the Files of other Shaders.<br>
 This _sometimes_ makes it impossible to be selective.<br>
 <br>
 **LUX** solves both of these Issues.<br>
@@ -93,7 +130,7 @@ SDK2013SP does not allow for the replacement of Stock Shaders.<br>
 Using Various Methods ( Memory Patches, the Material Passthrough Method ),<br>
 the replacement Functionality may be used on SDK2013SP.<br>
 Replacing Stock Shaders is optional, all LUX Shaders are using the LUX_ Prefix, Stock Shader Replacement is handled via Fallback Shaders.<br>
-The same goes for SDK_ Shaders. They fallback to LUX_.<br>
+The same goes for SDK_ Shaders, they fallback to LUX_ too.<br>
 
 </details>
 
@@ -102,13 +139,12 @@ The same goes for SDK_ Shaders. They fallback to LUX_.<br>
 
 To allow for many of the new Features, all of the Shaders now use **Shadermodel 3.0**.  
 A Limitation created by this is that Linux on  **Source 2013 Singleplayer** cannot run LUX.<br>
-This is a ToGL Limitation ( Translation-Layer ).<br>
-Support for SM3.0 on ToGL was added in Team Fortress 2,<br>
-but it never made it's way to SDK2013SP.<br>
+This is a Limitation imposed by Valve's ToGL Implementation, a Translation-Layer that allows using DirectX Shaders on OpenGL.<br>
+Support for SM3.0 on ToGL was added in Team Fortress 2, but it never made it's way to SDK2013SP.<br>
 * **DXVK** may serve as an alternative here for Linux Users.<br>
 * **SM3.0** released in 2004, Valve considered **ps2.0b** low end hardware in **~2008**.<br>
 * Three DirectX Versions have released since DX9.<br>
-* The Shadercompiler on the TF2SDK doesn't even allow Shaders below < ps20b anymore.<br>
+* The Shadercompiler on the TF2SDK doesn't even allow Shaders below ps20b anymore.<br>
 Meaning you couldn't add support for DX8 if you wanted to.<br>
 <br>
 Older hardware that is not capable of running SM3.0 will not be able to use the new Shaders.<br>
@@ -122,16 +158,14 @@ NOTE: If you have an Intel integrated CPU that DOES support SM3.0 but has Issues
 
 Due to the Development of **LUX**, Articles on the **VDC** such as `$lightwarptexture`, `$detail`, `UnlitTwoTexture` and `$envmapmask`
 received massive updates, detailing new information about Caveats and Bugs.<br>
-**LUX** Shaders themselves are heavily commented - sometimes more than necessary..<br>
+**LUX** Shaders themselves are heavily commented — sometimes more than necessary..<br>
 Structural Comments ( Section Separation ) have been added to every Shader to clearly differentiate the different Systems.<br>
 Draw Functions have been organised to reflect this Change.<br>
-Shaders now follow clearly defined Patterns/Layouts, which makes it easier to find Things in a Shader and to make new ones by following the provided Structure.<br>
-Instances where some whacky Behaviour from Stock-Shaders has to be considered to keep visual consistency, have been commented with "Stock-Consistency".<br>
+Shaders now follow clear Layouts, which makes it easier to find Things in a Shader and to make new ones by following the already provided Structure of other Shaders.<br>
+Instances where whacky Behaviour from Stock-Shaders has to be considered to keep visual consistency, have been commented with "Stock-Consistency".<br>
 <br>
 On this Repositories Wiki you can find a List of all Shaders and their Parameters.<br>
-It also details how you can write new Shaders in the LUX Environment.<br>
-Porting existing Shaders is not recommended.<br>
-The whole Point of LUX is to remove all the old Things and get a fresh Start.<br>
+Porting existing Shaders is not recommended, it is better to refactor them.<br>
 If you choose to adapt a Shader to LUX anyways, please reach out if you need Help or share the Things you had to change and how so we can (try to) document this on the Wiki.<br>
 <br>
 Several Console Commands have been added to help with Documentation.<br>
@@ -166,75 +200,141 @@ Going as far as replicating the common Infected themselves from both L4D1 and L4
 
 **LUX** addresses *many* of the Issues Stock Shaders are known for.<br>
 From straight up missing or broken Features, to whacky stock Behaviour.<br>
-There is a lot to cover, so much that it's not possible to representative Examples.<br>
+There is a lot to cover, so much so that it's not possible to find representative Examples.<br>
 <br>
-If there is something you want fixed, check if it is!<br>
+If there is something you want fixed, check if it is first!<br>
 **NOTE:** Some fixes may be locked behind certain Material Parameters ( like $PhongNewBehaviour ).<br>
 Going through the Parameter List for the Shader is recommended.<br>
 
 </details>
 
-## VERY IMPORTANT:
-**(26.01.2026 DMY):**<br>
+---
+## IMPORTANT NOTICE FOR SDK USERS
 
-SM30 Constant Registers don't work as intended in either SDK's<br>
-We have gotten **multiple** Confirmations that this will get fixed.<br>
-Spoiler: Among other Issues ( **Cough** Save-Restore ) this hasn't been fixed after **Months**.<br>
-Release will not be delayed by empty Promises, here's what this means for LUX Users.<br>
-
-Until this gets fixed for the TF2SDK:<br>
-* Your Game crashes on Launch if UnlitGeneric uses Registers above c31.<br>
-Lux UnlitGeneric does not use Registers above c31 to account for this.<br>
-* Your Game crashes on Exit if any Shader used above c31.<br>
-The old SDK2013 will crash if you use Registers above c31 at all.<br><br>
-
-This can be resolved *right now* for both SDK's by overriding Hardware Caps using Memory patching<br>
-LUX has a no-RE and no-Leak Rule thefore this is not provided with the LUX Repo. Sorry!<br>
-
-You can find the Patch for SDK2013SP at **[SDK2013CE](https://github.com/Nbc66/source-sdk-2013-ce)**.<br> 
-You can find the Patch for the TF2SDK at **[Srcbox](https://github.com/Zeldaboy14/Srcbox_2025/commit/4840b49ec89b5a5227ec49324faf5f94cdedb201)**<br>
-
-## Build instructions
-Steps for building **LUX**:  
-
-1. Run `src\materialsystem\stdshaders\!Compile_All.bat` to compile all the Shaders.<br>
-The Time this takes depends on your Hardware. This Step is CPU intensive.<br>
-
-2. Run ```createallprojects.bat ``` to generate the `.sln` Solution File.
-3. Compile the `game_shader_generic_example.dll` using the 'Shaders' Project in the .sln File.<br>
-( This results in a `game_shader_dx9.dll` for SDK2013SP )<br>
-
-4. Copy the compiled Shaders found in `game\mod_tf\shaders\fxc\` to your `mod\shaders\fxc\` Folder.<br>
-And the previously mentioned .dll File from `game\mod_tf\bin\` your `mod\bin\` Folder.<br>
-
-The copying Process can be automated.<br>
-To do so, the Destination Folder in the $Compile .bat Files and the VPC Scripts need to be adjusted.<br>
-You may also choose to symlink these Files instead.<br>
+SM30 Constant Registers don't work in SDK2013 ( old and new ).<br>
+We have gotten **multiple** Confirmations that this will get fixed for the TF2SDK (26.01.2026 DMY).<br>
+As of right now (21.11.2026 DMY) these Issues are still not addressed.<br>
+The last SDK Update ( 18.02.2025 DMY ) is almost **2 Years ago**,<br>
+critical Issues like this and others ( Save-Restore ) remain unaddressed.<br>
 <br>
+Here's what this means in practice.<br>
+#### SDK2013SP
+
+SDK2013SP will crash if any Registers above c31 is used at all.<br>
+On LUX, that is basically at all times.<br>
+To solve this, apply **[this Memory-Patch](https://github.com/Nbc66/source-sdk-2013-ce/commit/e39cceab4fb8199a1ba7927de27069bf8b8f6883)** from SDK2013CE.<br>
+
+#### 'TF2SDK'
+
+The TF2SDK will crash if any Register above c31 is used on UnlitGeneric during launch.<br>
+The TF2SDK will crash if any Register above c31 has been used and the game is shutting down.<br>
+The TF2SDK may experience incorrectly set Constants above c31 when used.<br>
+<br>
+To solve this, apply **[this Memory-Patch](https://github.com/Zeldaboy14/Srcbox_2025/commit/4840b49ec89b5a5227ec49324faf5f94cdedb201)** from Srcbox.<br>
 
 ---
+## Build instructions
+Steps for building a **LUX** Shader .dll after installing LUX into a Repositories Source Code.<br>
 
-Steps to implement **LUX** into an existing Project.<br>
-1. Replace the `materialsystem` Folder in your `src\` with the one from LUX.
-2. Open `materialsystem/stdshaders/ShadersBuildDirectories.bat`<br>
-There change `targetdir` and `GAME_DIR` so it matches your Mods Name and Path.<br>
-If you have a custom .exe Filename, add it to the `PROCESS_LIST` here as well.<br>
-`PROCESS_LIST` is only used for .vcs Reloading, so this is mostly optional.
-3. Follow Steps from `building LUX`above
+### Building Shaders
 
-**NOTE1:**<br>
-For the Shaders Project the .vpc Files are contained within `stdshaders`.<br>
-LUX provides the .vpc Scripts for both SDK2013SP, old SDK2013MP **&** the TF2SDK.<br>
-This means no Changes are necessary to the VPC Scripts to have it in your Solution.<br>
-If at some Point you have decided to change the Names of your Shader VPC Scripts,<br>
-you will have to modify the stdshader ones to account for that!<br>
+Run `src\materialsystem\stdshaders\!Compile_All.bat` to compile all the Shaders.<br>
+This may take upwards of 10 Minutes depending on the Capabilities of your Processor.
+Note that this Step is **very** CPU intensive.<br>
+<br>
+This Step is known to tip over otherwise stable Systems that suffer from insufficient CPU-Cooling or overvoltage ( SoC Voltage ).<br>
+If you experience a crash during the Shader-Compile Process, I suggest monitoring your CPU's Core-Temperature first as it's the easiest to rule out.<br>
 
-**NOTE2:**<br>
-Keeping some kind of commit-history between old and new Shaders is basically impossible.<br>
-Due to how LUX was made & designed, all old Shader Files are just gone, nuked, kablamo.<br>
-They may also be relocated, flipped upside down or renamed.<br>
-It is recommended you nuke `materialsystem` in it's entirety, commit it and then push LUX as a secondary commit.<br>
+### SDK2013SP / Mapbase on SDK2013SP
 
+1. LUX uses a heavily modified `cshader.h` that is not compatible with the Perl-generated Include Files that SDK2013SP provides.<br>
+Your first Objective will be to install a newer Version of the Shader Compiler.<br>
+Grab `ShaderCompile2.exe` and `process_shaders.ps1` from the `src/devtools/bin` Path of this Repository or the original from Valve's SDK2013 Repository.<br>
+Install it into the same Location on SDK2013SP.<br> 
+
+2. Open `src\materialsystem\stdshaders\lux_common_defines.h` using a Text Editor.<br>
+This File contains shared 'Directives' that are used by the `.fxc` and `c++` Code.<br>
+By default, it is set up for the TF2SDK.<br>
+Your Objective is to change them so that this actually compiles on SDK2013SP.<br>
+Right after the Header, comment the `TF2SDK`'s `#define` and uncomment the `SDK2013SP` one.<br><br>
+On SDK2013SP you cannot replace Stock Shaders out of the Box.<br>
+Comment all the `#define REPLACE_*` guarded by `#ifndef REPLACE_ALL_SHADERS`<br>
+If these Instructions appear unclear — This refers to all Lines from and including Line `57` up to and including Line `100`<br>
+If you failed to do this, the Engine will throw an Error on Launch saying that N Shader cannot be replaced.<br>
+
+3. Follow 'Building Shaders'<br>
+
+4. **Regenerate** the Solution File by running `createallprojects.bat` and restart Visual Studio.<br>
+NOTE: The Shaders Project is not available in the Solution File created by `creategameprojects.bat`<br>
+You may create your own .bat or modify the existing one to add it<br>
+For the Purposes of these Instructions we will use the `Everything.sln` that contains the Shader Project out of the Box.<br>
+
+5. Follow 'IMPORTANT NOTICE FOR SDK USERS' if you haven't yet<br>
+
+6. Build the Shader Project or the whole Solution<br>
+It does not matter whether you use the Result of the `episodic` or `hl2` Project, as the Shaders do not change between the two.<br>
+
+### TF2SDK / Mapbase on TF2SDK
+
+1. Follow 'Building Shaders'<br>
+2. **Regenerate** the Solution File by running `createallprojects.bat` and restart Visual Studio.<br>
+3. Follow 'IMPORTANT NOTICE FOR SDK USERS' if you haven't yet<br>
+4. Build the Shader Project or the whole Solution<br>
+
+### Alien Swarm
+
+**NOTE: These Instructions are incomplete and will not compile currently**
+
+1. Open `src\materialsystem\stdshaders\lux_common_defines.h` using a Text Editor.<br>
+This File contains shared 'Directives' that are used by the `.fxc` and `c++` Code.<br>
+By default, it is set up for the TF2SDK.<br>
+Your Objective is to change them so that this actually compiles on the Alien Swarm SDK.<br>
+Right after the Header, comment the `TF2SDK`'s `#define` and uncomment the `ASWSDK` one.<br><br>
+
+2. Follow 'Building Shaders'<br>
+
+3. **Regenerate** the Solution File by running `creategameprojects2013.bat` and restart Visual Studio.<br>
+
+4. Build the Shader Project or the whole Solution<br> 
+
+### Source Filmmaker
+
+To compile LUX for Source Filmmaker, it's `materialsystem/` Folder must be installed into [this Repository](https://github.com/WhiteRedDragons/sfm_pbr_additions)<br>
+This may become a dedicated Repository under `LUX-Shaders-Team` in the Future.<br>
+<br>
+After installing LUX..<br>
+
+1. Open `src\materialsystem\stdshaders\lux_common_defines.h` using a Text Editor.<br>
+This File contains shared 'Directives' that are used by the `.fxc` and `c++` Code.<br>
+By default, it is set up for the TF2SDK.<br>
+Your Objective is to change them so that this actually compiles for Source Filmmaker.<br>
+Right after the Header, comment the `TF2SDK`'s `#define` and uncomment the `SFM_COMPATIBILITY` one.<br>
+2. Edit `ShadersBuildDirectories.bat` in `materialsystem/stdshaders/`.<br>
+Change the `targetdir` to `..\..\..\game\usermod\shaders`<br>
+Change the `GAME_DIR` to `..\..\..\game\usermod`<br>
+
+3. Follow 'Building Shaders'<br>
+4. Open `sfm_pbr.sln`<br>
+5. Right click the Project in the Solution Explorer ( there is only one )
+and navigate to `Properties`<br>
+I  suggest changing the Name of the .dll while you are it.<br>
+6. For both the Release and Debug `Configuration:`, set the `Output Directory` ( full Path including Drive Letter ) for the .dll.<br>
+I suggest `src/game/usermod/`<br>
+7. Compile the Solution
+
+8. To use the resulting .dll File you require the Addon Loader and Shader Loader.<br>
+Navigate to these from the [LUX Addon](https://steamcommunity.com/sharedfiles/filedetails/?id=3749980470) and follow their respective Instructions.<br>
+9. Place the compiled .dll File in `SourceFilmmaker\game\workshop\addons\`
+10. Create a `shader_*.vdf` next to the .dll and fill out this Information within it.<br>
+```
+"Plugin"
+{
+     "file" "addons/shader_*.dll"
+}
+```
+11. Place the `.vcs` Files from `game\usermod\shaders\fxc\` in `SourceFilmmaker\game\workshop\shaders\fxc\`<br>
+
+---
 ## Technical
 For developing with **LUX** either as a Programmer, Artist or both see also:<br>
  - **[LUX Shader Wiki](https://github.com/LUX-Shaders-Team/LUX-Shaders/wiki)**<br>
@@ -244,7 +344,7 @@ For developing with **LUX** either as a Programmer, Artist or both see also:<br>
 
 ## Additional Resources
 * Vanilla `vbsp.exe` does not recognize custom Shaders.<br>
-This causes `vrad.exe` to not compile Lightmaps for custom Shaders.<br> This is fixed in Forks like **[Mapbase](https://github.com/mapbase-source/source-sdk-2013)** and **[vbsp++](http://ficool2.github.io/HammerPlusPlus-Website/tools.html)**. 
+This causes `vrad.exe` to not compile Lightmaps for custom Shaders.<br> This is fixed in Forks like **[Mapbase](https://github.com/mapbase-source/source-sdk-2013)**. 
 * For Parallax corrected Cubemaps, `vbsp.exe` must be modified.<br>
 See **[Parallax corrected Cubemaps](https://github.com/mapbase-source/source-sdk-2013/commit/cba218f7c2c17965eb53f2a2c0b847d4c43db4c2)** changes for VBSP from Mapbase.
  - **[Creating Shaders in the Source SDK 2013](https://developer.valvesoftware.com/wiki/Source_SDK_2013:_Shader_Authoring)**
